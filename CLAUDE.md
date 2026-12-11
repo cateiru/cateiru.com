@@ -38,13 +38,16 @@ pnpm cf-typegen
 
 - **フレームワーク**: Next.js 16 (App Router)
 - **デプロイ先**: Cloudflare Workers（vinext 経由）
+- **Cloudflare CLI**: `cf`（Worker の設定は `cloudflare.config.ts`。wrangler は使わない）
 - **Lint / フォーマット**: Biome（ESLint・Prettier の代替）
 - **CSS**: CSS Modules + PostCSS (postcss-preset-env)
 - **フォント**: `@fontsource/line-seed-jp`
 
 ### デプロイフロー
 
-本番は Cloudflare Workers Builds でビルド・デプロイする。ビルドコマンドは `pnpm run build:vinext`、デプロイコマンドは `pnpm exec wrangler deploy --config dist/server/wrangler.json`、バージョンコマンドは `pnpm exec wrangler versions upload --config dist/server/wrangler.json`。`vite build` が `dist/server/wrangler.json` を生成し、実際のデプロイにはそちらを使う（ルートの `wrangler.jsonc` は vite / vinext の入力用）。
+本番は Cloudflare Workers Builds でビルド・デプロイする。ビルドコマンドは空欄、デプロイコマンドは `pnpm run deploy:vinext`、本番以外のブランチのデプロイコマンドは `pnpm exec vinext-cloudflare previews deploy`。デプロイ・プレビューのコマンドがそれぞれビルドも行うため、ビルドコマンドは設定しない。
+
+Worker の設定（名前・互換性・カスタムドメイン・キャッシュなど）は `cloudflare.config.ts` に書く。`vite build` を実行すると Cloudflare Vite plugin が `.cloudflare/output/v1/` に Build Output を出力し、`cf` はそれをデプロイする。
 
 ### コードスタイル
 
