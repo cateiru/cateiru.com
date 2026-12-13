@@ -27,7 +27,7 @@
     },
     {
       "groupName": "Cloudflare",
-      "matchPackageNames": ["wrangler", "@cloudflare/*"]
+      "matchPackageNames": ["cf", "@cloudflare/*"]
     },
     {
       "groupName": "Biome",
