@@ -47,7 +47,6 @@ jobs:
       contents: read
       pull-requests: write
     env:
-      S3_BUCKET: cateiru-public-storage
       S3_PATH_PREFIX: cateiru.com/vrt
       REPORT_DOMAIN: storage.cateiru.dev
       # フォークからの PR では OIDC トークンを取得できず、PR へのコメント権限もないため、
@@ -102,23 +101,6 @@ jobs:
       - name: Run reg-suit
         if: ${{ env.TRUSTED == 'true' }}
         run: pnpm vrt:reg
-
-      # reg-publish-s3-plugin 自体はオブジェクトタグ付けに対応していないため、
-      # アップロード後に auto-expire タグを付け直す
-      # (public-storage-cdk 側のライフサイクルルールがこのタグを180日後の自動削除対象にする)
-      - name: Tag published snapshots as auto-expire
-        if: ${{ env.TRUSTED == 'true' }}
-        run: |
-          set -euo pipefail
-          KEY="$(git rev-parse HEAD)"
-          PREFIX="${S3_PATH_PREFIX}/${KEY}"
-          aws s3api list-objects-v2 --bucket "$S3_BUCKET" --prefix "$PREFIX" \
-            --query 'Contents[].Key' --output text \
-            | tr '\t' '\n' \
-            | grep -v '^$' \
-            | xargs -P 8 -I {} aws s3api put-object-tagging \
-                --bucket "$S3_BUCKET" --key "{}" \
-                --tagging 'TagSet=[{Key=auto-expire,Value=true}]'
 
       # 比較結果 (.reg/out.json) から PR コメント用のメッセージを組み立てる
       - name: Build VRT summary comment

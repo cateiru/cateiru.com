@@ -4,7 +4,7 @@ module.exports = {
       stage: 2,
     },
     ...(process.env.NODE_ENV === "production"
-      ? { cssnano: { preset: "default" } }
+      ? { cssnano: { browserslist: { query: "defaults" } } }
       : {}),
   },
 };

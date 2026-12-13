@@ -31,7 +31,7 @@
     "node": ">=26",
     "pnpm": ">=11"
   },
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.29.0",
   "devDependencies": {
     "@biomejs/biome": "^2.0.0",
     "@cloudflare/vite-plugin": "^2.0.1",
@@ -42,7 +42,7 @@
     "@vitejs/plugin-react": "^6.2.1",
     "@vitejs/plugin-rsc": "^0.5.38",
     "cf": "^1.0.0",
-    "cssnano": "^9.0.0",
+    "cssnano": "^10.0.0",
     "postcss": "^8.5.0",
     "postcss-preset-env": "^11.2.0",
     "reg-keygen-git-hash-plugin": "^0.14.5",
